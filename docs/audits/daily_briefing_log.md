@@ -1,20 +1,4 @@
 # Shadow Ascent — Daily Briefing Log
-## Daily Focus — 2026-11-14
-
-**Active milestones:**
-- M3 Stability/Release — Complete (2026-05-08); gate doc at `docs/M3_RELEASE_GATE.md`
-- M4 Campaign Content Scale — Complete (2026-05-15); all 8 plateau families room-spec staged; gate doc at `docs/MILESTONE_GATE_M4_FULL.md`
-- M5 World Simulation Foundation — Complete (2026-05-07); all exit criteria met
-- M6 Open-World Runtime Expansion — Active; all tracked backlog items checked; next substantive work is campaign fidelity/polish and elastic content integration in `runGame`
-
-**Most important next task:** `[ ] Move the active delivery lane to post-M4 campaign fidelity/polish and M6 elastic/runtime opportunity integration` (Backlog §0). M4 is complete and `runGame` is the live QA surface, but no dev code has landed since 2026-05-15 (~26 weeks). Concrete next step: deepen authored `runGame` area geometry, NPC placement, and interaction fidelity per `CURRENT_STATE.md` Next Actions item 8.
-
-**Open blockers:** Pre-existing `Campaign Continuity` regression failure tracked separately (noted in M4a gate; needs root-cause and fix). Standing doc task: `[ ] Archive superseded claims instead of silently overwriting history` (Backlog §5). Note: `CURRENT_STATE.md` last updated 2026-05-15 (~26 weeks stale); `CLAUDE.md` milestone table still lists M3/M4 as "Active"/"Queued" rather than "Complete".
-
-**Recent completions:**
-- `d64b2d7` chore: daily briefing 2026-11-13
-- `ad2b49c` chore: nightly stale-doc audit 2026-11-12
-*(No dev code commits since M4 completion on 2026-05-15)*
 ## Daily Focus — 2026-11-17
 
 **Active milestones:**
@@ -233,4 +217,19 @@
 - `c16c2c1` chore: nightly stale-doc audit 2026-12-05
 - `172c84a` chore: nightly stale-doc audit 2026-12-04
 - `80aeeb3` chore: nightly stale-doc audit 2026-12-03
+*(No dev code commits since M4 completion on 2026-05-15)*
+## Daily Focus — 2026-12-07
+
+**Active milestones:**
+- M6 Open-World Runtime Expansion — Active; all tracked backlog items checked; next work is campaign fidelity/polish and elastic content integration in `runGame`
+- M3/M4/M5 — All complete per `CURRENT_STATE.md` (note: `CLAUDE.md` milestone table still shows stale status for M3/M4)
+
+**Most important next task:** `[ ] Move the active delivery lane to post-M4 campaign fidelity/polish and M6 elastic/runtime opportunity integration` (Backlog §0). M4 has been complete since 2026-05-15 (~30 weeks) with no dev code since. Concrete next step: deepen authored `runGame` area geometry, NPC placement, and interaction fidelity per `CURRENT_STATE.md` Next Actions item 8.
+
+**Open blockers:** Pre-existing `Campaign Continuity` regression failure tracked separately (noted in M4a gate; root cause unfixed). Standing doc task: `[ ] Archive superseded claims instead of silently overwriting history` (Backlog §5). `CLAUDE.md` milestone table still lists M3 as "Active" and M4 as "Queued" — both stale, need a correction pass.
+
+**Recent completions:**
+- `0da8cc0` chore: nightly stale-doc audit 2026-12-06
+- `cf8865a` chore: daily briefing 2026-12-06
+- `c16c2c1` chore: nightly stale-doc audit 2026-12-05
 *(No dev code commits since M4 completion on 2026-05-15)*
