@@ -1,36 +1,5 @@
 # Shadow Ascent — Stale Doc Audit Log
 
-## Audit 2026-12-15
-
-### Verdict
-PARTIAL
-
-### Key Findings
-
-1. **CLAUDE.md (canonical context)** — **STALE (persistent, multiple cycles)**: M3 still reads `Active — V3 save envelope + checksum guard done; full exit criteria TBD`; M4 still reads `Queued`; `as of` date still reads `2026-05-08`. Both confirmed wrong: `docs/CURRENT_STATE.md` confirms M3 complete 2026-05-08 (gate: `docs/M3_RELEASE_GATE.md`) and M4 complete 2026-05-15 (gate: `docs/MILESTONE_GATE_M4_FULL.md`). `git diff --stat HEAD~5 HEAD` shows only `docs/audits/` changes in the last 5 commits — no new code-introduced staleness. CLAUDE.md is the first context anchor for every session; stale milestone rows corrupt every planning conversation.
-
-2. **docs/CURRENT_STATE.md** — **STALE (2 items, persistent)**: `last_updated: 2026-05-15` frontmatter not updated since M4 completion. "Next Actions" item 2 (M4 campaign content) remains un-struck-through, directly contradicting the "Open Issues" section (M4 resolved 2026-05-15) and the Product State table (M4 complete 2026-05-15). All referenced classes and gate docs confirmed present.
-
-3. **docs/ROADMAP.md** — **STALE (2 items, persistent)**:
-   - M4 section header tag: `` `active` `` — `CURRENT_STATE.md` and `IMPLEMENTATION_BACKLOG.md` section 0 confirm M4 complete (2026-05-15); gate evidence at `docs/MILESTONE_GATE_M4_FULL.md`. Should be `` `completed` ``.
-   - M6 "Delivered in this lane" records "Regression harness: 49/49 PASS"; `CURRENT_STATE.md` P2 gate evidence confirms 54/54 regression sections.
-
-4. **docs/MIGRATION_MAP.md** — **STALE (2 items, persistent)**:
-   - Wave 4 table row (line 81): `SimPlayer.java` status `queued` targeting `core/.../sim/SimPlayer.java` — orphan stale row; correct `done` row at line 91 targets `core/.../simulation/SimPlayer.java` (confirmed present).
-   - Wave 5 table missing entries for `InputHandler.java`, `RoomGeometry.java`, `SaveLoad.java` — all three extracted 2026-05-09, confirmed present at `java/client/src/main/java/com/shadowascent/client/`.
-
-5. **docs/IMPLEMENTATION_BACKLOG.md** — **STALE (1 item, persistent)**: Section 7 header reads "M5 Systemic World Simulation Foundation (active)"; M5 complete since 2026-05-07; all tasks `[x]`. Should read "(completed)".
-
-6. **docs/guides/DEVELOPER_WORKFLOW.md** — **STALE (3 items, persistent)**:
-   - `RegressionTest.java (~100KB, 49 tests)` — `CURRENT_STATE.md` P2 gate evidence confirms 54/54 regression sections; count of 49 is stale.
-   - Wave 4/5 extraction list `(CombatSubsystem, TraversalSubsystem, UISubsystem, MinimapRenderer)` omits `HudRenderer`, `StoryManager`, `MissionUiCoordinator` — all extracted 2026-05-09, confirmed present under `java/client/`.
-   - CI section claims `runWorldSimulationDiagnostics` runs only "on merge"; task confirmed present in root `build.gradle.kts` with no conditional split.
-
-7. **Missing references** — None. All Gradle tasks (`runRegressionTests`, `runDataContractDiagnostics`, `runWorldgenDiagnostics`, `runWorldSimulationDiagnostics`, `runRegionalStreamingDiagnostics`, `runPlayableClient`, `runGame`, `packSprites`) confirmed in `build.gradle.kts`. All referenced Java classes and gate docs confirmed present. All 13 worldgen section templates confirmed under `data/worldgen/sections/`.
-
-### Recommended Next Step
-Fix `CLAUDE.md` milestone table immediately — this same fix has been recommended across many consecutive audit cycles with no action taken. Single targeted edit: change M3 from `Active — V3 save envelope + checksum guard done; full exit criteria TBD` to `Complete (2026-05-08)`; change M4 from `Queued` to `Complete (2026-05-15)`; update `as of` date to `2026-12-15`. Every session that starts without this fix inherits stale milestone state as its canonical planning anchor.
-
 ## Audit 2026-11-23
 
 ### Verdict
@@ -315,3 +284,21 @@ PARTIAL
 
 ### Recommended Next Step
 Fix `CLAUDE.md` milestone table — same fix recommended for 110+ consecutive audit cycles with no action taken. Targeted edit: M3 → `Complete (2026-05-08)`; M4 → `Complete (2026-05-15)`; update `as of` date to `2026-12-16`. Also update ROADMAP.md M4 header from `` `active` `` to `` `completed` `` and clear the orphan "queued" SimPlayer row in MIGRATION_MAP.md Wave 4.
+
+## Audit 2026-12-18
+
+### Verdict
+PARTIAL
+
+### Key Findings
+
+1. **CLAUDE.md (canonical context)** — **STALE (persistent)**: M3 still `Active ... full exit criteria TBD` and M4 still `Queued`; `as of` date still `2026-05-08`. `docs/CURRENT_STATE.md` confirms M3 complete 2026-05-08 and M4 complete 2026-05-15. `RegressionTest.java (~100KB, 49 tests)` count also stale. `git diff --stat HEAD~5 HEAD` shows only `docs/audits/` changes, so no new code-driven staleness.
+2. **docs/CURRENT_STATE.md** — stale (persistent): `last_updated: 2026-05-15`; "Next Actions" item 2 (M4 campaign content, line 374) not struck through, contradicting M4-complete statements at lines 21 and 260.
+3. **docs/ROADMAP.md** — stale (persistent): M4 header (line 102) tagged `active`, should be `completed`. M6 "Delivered" still cites 49/49 regression (now 54/54 per CURRENT_STATE).
+4. **docs/MIGRATION_MAP.md** — stale: Wave 4 header says `(staged)` and Wave 5 header `(post-core parity)` although both are complete per CLAUDE.md (Waves 0-3 say `completed`). Orphan Wave 4 row line 81 (`SimPlayer` -> `.../sim/SimPlayer.java`, `queued`) duplicates the `done` row at line 91 (`.../simulation/SimPlayer.java`).
+5. **docs/IMPLEMENTATION_BACKLOG.md** — stale (persistent): line 193 "M5 Systemic World Simulation Foundation (active)" should be `completed`. Open `[ ]` items (lines 25, 128, 165) are standing rules/lane items, not implemented-but-unchecked work.
+6. **docs/guides/DEVELOPER_WORKFLOW.md** — stale (persistent): `~100KB, 49 tests` (line 215); extraction lists at lines 216/281 omit HudRenderer, StoryManager, MissionUiCoordinator, InputHandler, RoomGeometry, SaveLoad.
+7. **Missing references** — None found. Gradle tasks referenced in docs (`runRegressionTests`, `runDataContractDiagnostics`, `runWorldSimulationDiagnostics`) exist in `build.gradle.kts`; all `data/` paths referenced in the audited docs exist.
+
+### Recommended Next Step
+Apply one small doc-only edit to CLAUDE.md: M3 -> `Complete (2026-05-08)`, M4 -> `Complete (2026-05-15)`, `as of` -> current date, test count 49 -> 54. This has been recommended every night; then flip the ROADMAP M4 tag and MIGRATION_MAP Wave 4/5 headers to `completed`.
