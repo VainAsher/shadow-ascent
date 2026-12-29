@@ -1,19 +1,4 @@
 # Shadow Ascent — Daily Briefing Log
-## Daily Focus — 2026-12-06
-
-**Active milestones:**
-- M6 Open-World Runtime Expansion — Active; all tracked backlog items checked; next substantive work is campaign fidelity/polish and elastic content integration in `runGame`
-- M3/M4/M5 — All complete per `CURRENT_STATE.md` (note: `CLAUDE.md` milestone table still shows stale status)
-
-**Most important next task:** `[ ] Move the active delivery lane to post-M4 campaign fidelity/polish and M6 elastic/runtime opportunity integration` (Backlog §0). M4 has been complete since 2026-05-15 (~30 weeks) with no dev code since. Concrete next step: deepen authored `runGame` area geometry, NPC placement, and interaction fidelity per `CURRENT_STATE.md` Next Actions item 8.
-
-**Open blockers:** Pre-existing `Campaign Continuity` regression failure tracked separately (noted in M4a gate doc). Standing doc task: `[ ] Archive superseded claims instead of silently overwriting history` (Backlog §5). `CLAUDE.md` milestone table still lists M3/M4 as "Active"/"Queued" — needs updating.
-
-**Recent completions:**
-- `c16c2c1` chore: nightly stale-doc audit 2026-12-05
-- `172c84a` chore: nightly stale-doc audit 2026-12-04
-- `80aeeb3` chore: nightly stale-doc audit 2026-12-03
-*(No dev code commits since M4 completion on 2026-05-15)*
 ## Daily Focus — 2026-12-07
 
 **Active milestones:**
@@ -225,4 +210,21 @@
 - `2d10c84` chore: daily briefing 2026-12-25
 - `101925a` chore: daily briefing 2026-12-24
 - `1d2e660` chore: nightly stale-doc audit 2026-12-18
+*(No dev code commits since M4 completion on 2026-05-15)*
+
+## Daily Focus — 2026-12-29
+
+**Active milestones:**
+- M3 Stability/Release — Complete (2026-05-08)
+- M4 Campaign Content Scale — Complete (2026-05-15)
+- M5 World Simulation Foundation — Complete (2026-05-07)
+- M6 Open-World Runtime Expansion — Active; campaign fidelity/polish in `runGame`
+
+**Most important next task:** `[ ] Move the active delivery lane to post-M4 campaign fidelity/polish and M6 elastic/runtime opportunity integration` (Backlog §0). Start with authored `runGame` geometry, placement and interaction fidelity (`CURRENT_STATE.md` Next Actions #8). No dev code has landed since 2026-05-15.
+
+**Open blockers:** None requiring a decision. Still open: `[ ] Archive superseded claims` (Backlog §5) and the `[ ]` donor-import slicing rule (§ wave work, standing rule).
+
+**Recent completions:**
+- `8206379` chore: nightly stale-doc audit 2026-12-27
+- `03fbf99` chore: daily briefing 2026-12-26
 *(No dev code commits since M4 completion on 2026-05-15)*
